@@ -1,13 +1,13 @@
+//Import express, initialize router, and load mongoose
 let express = require('express');
 let router = express.Router();
 let mongoose = require('mongoose');
 
 //Connecting the router with the model
-
 let Bag = require('../models/coach');
 
 /*Create Operation*/
-    /*Get Operation*/
+//Get Operation
 router.get('/add', async(req, res, next) => {
     try{
         res.render('bags/add',{
@@ -22,7 +22,7 @@ router.get('/add', async(req, res, next) => {
 
     }});
 
-    /*Post Operation*/
+//Post Operation - Saves a new bag to the database
 router.post('/add', async(req, res, next) => {
     try{
         let newBag = Bag ({
@@ -47,6 +47,7 @@ router.post('/add', async(req, res, next) => {
 
 
 /*Read Operation*/
+//Displays all bags and their information on the catalog page
 router.get('/coach', async(req, res, next) => {
     try{
         const Baglist = await Bag.find();
@@ -65,8 +66,10 @@ router.get('/coach', async(req, res, next) => {
 })
 
 /*Update Operation*/
+//Takes an existing bag and adds it into the Edit form by ID
 router.get('/edit/:id', async(req, res, next) => {
     try{
+        //Extracts bag ID and then looks up the matching bag
         const id = req.params.id;
         const EditBag = await Bag.findById(id);
         res.render('bags/edit',{
@@ -80,6 +83,7 @@ router.get('/edit/:id', async(req, res, next) => {
     }
 });
     /*Post Operation*/
+    //Saves edits for an existing bag - given its ID
 router.post('/edit/:id', async(req, res, next) => {
 
     try{
@@ -92,6 +96,7 @@ router.post('/edit/:id', async(req, res, next) => {
             "price":req.body.price,
             "rating":req.body.rating
         });
+        //Updates the entry in MongoDB and then goes back to Bag listing page
         Bag.findByIdAndUpdate(id, updatedBag).then(()=>{
             res.redirect('/bags/coach')
         })
@@ -105,6 +110,7 @@ router.post('/edit/:id', async(req, res, next) => {
 
 
 /*Delete Operation*/
+//Deletes the bag by the ID
 router.get('/delete/:id', async(req, res, next) => {
     try{
         let id = req.params.id;

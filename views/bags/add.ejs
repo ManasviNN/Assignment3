@@ -1,11 +1,14 @@
+<!--Header and Navigation Bar-->
 <%- include ../partials/header.ejs %>
 <%- include ../partials/main_nav.ejs %>
-<!--Content for the add page-->
+<!--Content for Adding a Coach Bag-->
 <div class="container">
     <div class="row">
         <div class="offset-md-3 col-md-6">
            <h1><%= title %></h1> 
+           <!--Form that Submits the input fields to /bags/add-->
            <form class = "form" method = "post">
+            <!--Adding Model Name-->
                 <div class="form-group">
                     <label for="nameTextField">Bag Model</label>
                     <input type="text" class="form-control" id="nameTextField"
@@ -13,6 +16,7 @@
                     name="model" required>
                 </div>
                 <br>
+                <!--Adding Style Number-->
                 <div class="form-group">
                     <label for="nameTextField">Style Number</label>
                     <input type="text" class="form-control" id="style_numberTextField"
@@ -20,6 +24,7 @@
                     name="style_number" required>
                 </div>
                 <br>
+                <!--Adding Colour-->
                 <div class="form-group">
                     <label for="nameTextField">Colour</label>
                     <input type="text" class="form-control" id="colourTextField"
@@ -27,6 +32,7 @@
                     name="colour" required>
                 </div>
                 <br>
+                <!--Adding Price-->
                 <div class="form-group">
                     <label for="nameTextField">Price</label>
                     <input type="text" class="form-control" id="priceTextField"
@@ -34,6 +40,7 @@
                     name="price" required>
                 </div>
                 <br>
+                <!--Adding Rating-->
                 <div class="form-group">
                     <label for="nameTextField">Rating</label>
                     <input type="text" class="form-control" id="ratingTextField"
@@ -41,9 +48,11 @@
                     name="rating" required>
                 </div>
                 <br>
+                <!--Submit Button-->
                 <button class="btn btn-primary" type="submit">
                  <i class="fa-regular fa-circle-check"></i> Submit
                 </button>
+                <!--Cancel Button - Takes you back to the Catalog List page-->
                 <a href="/bags/coach" class="btn btn-warning">
                 <i class="fa-regular fa-circle-xmark"></i> Cancel
                 </a>

@@ -1,15 +1,16 @@
 <%- include ../partials/header.ejs %>
 <%- include ../partials/main_nav.ejs %>
 
-<!--Main Content-->
+<!--Main Content for the actual List-->
 
 <main class = "container">
   <div class = "row">
     <div class = "offset-md-1 col-md-10">
-    
+    <!--Hover table to display database-->
       <table class="table table-hover">
   <thead>
     <tr>
+      <!--Column Headers that correspond with the schema fields-->
       <th scope="col">Model</th>
       <th scope="col">Style Number</th>
       <th scope="col">Colour</th>
@@ -18,19 +19,23 @@
     </tr>
   </thead>
   <tbody>
+    <!--For loop gies through each bag entry-->
     <% for(let count=0;count<Baglist.length;count++){%>
       <tr>
+        <!--Displays each field in the table-->
           <td><%= Baglist[count].model %></td>
           <td><%= Baglist[count].style_number %></td>
           <td><%= Baglist[count].colour %></td>
           <td>$<%= Baglist[count].price %></td>
           <td><%= Baglist[count].rating %></td>
+          
+          <!--This is the Edit button that is linked to the bag's database ID-->
           <td class="text-center col-1">
             <a href="/bags/edit/<%= Baglist[count]._id %>"
               class="btn btn-primary btn-sm">
               Edit</a>
 
-
+          <!--This is the delete button which is linked to the ID and also triggers a confirmation prompt-->
           </td>
           <td class="text-center col-1">
             <a href="/bags/delete/<%= Baglist[count]._id %>"
@@ -43,6 +48,7 @@
     <%}%>
   </tbody>
 </table>
+<!--Opens the Add Bag Page-->
 <a href="/bags/add" class="btn btn-primary">
                     <i class="fas fa-plus-circle"></i> Add a new Bag
                 </a>
