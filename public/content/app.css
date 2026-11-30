@@ -1,0 +1,12 @@
+body, h1, h2, h3, h4, h5, h6, p, a, button, input, select, textarea{
+    font-family: "Times New Roman", Times, serif;
+}
+.btn {
+  background-color: #383838;
+  border-color: #111111;
+  color: #ffffff;}
+
+.btn:hover{ 
+  background-color: #676666;
+  border-color: #111111;
+  color: #ffffff;}

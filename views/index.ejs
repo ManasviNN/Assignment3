@@ -1,12 +1,16 @@
 <%- include partials/header.ejs %>
 <%- include partials/main_nav.ejs %>
-<h1 class="mb-4 text-center">CoachTrack</h1>
-<h2 class="mb-2 text-center">Keep up with all Your best finds.</h2>
- <a href="/bags/coach"
-              class="btn btn-primary btn-sm">
-              Get Started</a>
+
+<main class="container my-4">
+  <div class="row align-items-center mb-5">
+    <div class="col-md-6 text-center mb-4 mb-md-0">
+      <h1 class="mb-2">CoachTrack</h1>
+      <p class="mb-3">Keep up with all your best finds.</p>
+      <a href="/bags/coach" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
 
 
+<div class="col-md-6">
 <div id="BagSlides" class="carousel slide" data-bs-ride="carousel">
   <div class="carousel-inner">
     <div class="carousel-item active" data-bs-interval="2000">
@@ -26,7 +30,9 @@
     </div>
   </div>
 </div>
+</div>
 
+</main>
 
 
 <%- include partials/footer.ejs %>
